@@ -15,6 +15,18 @@
 <iframe src="https://script.google.com/macros/s/AKfycbxoqDbug3-yJlAOUvlceb2US4fi7WK2lmpLODFgRztu8GueauPcpwH-jL_iGRNvEi4i/exec"
         title="삶다수 예약" allow="clipboard-write"></iframe>
 <script>
+/* 방문자 수: 브라우저마다 하루 한 번, 숫자만 알림 (이름·연락처 없음). ?me 로 한 번 열면 그 브라우저는 세지 않음 */
+(function(){try{
+  var L=localStorage,q=location.search,u=navigator.userAgent;
+  if(/^\?me\b/.test(q)){L.setItem('sdMe','1');history.replaceState(null,'','/');
+    var m=document.createElement('p');m.textContent='이 브라우저는 이제 방문자 수에서 빠져요';
+    m.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9;margin:0;padding:12px 18px;border-radius:14px;background:#3d434a;color:#fff;font:600 14px sans-serif;white-space:nowrap';
+    document.body.appendChild(m);setTimeout(function(){m.remove()},4000)}
+  if(L.getItem('sdMe')||navigator.webdriver||/bot|crawl|spider|preview|facebookexternalhit/i.test(u))return;
+  var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(L.getItem('sdVisit')===d)return;L.setItem('sdVisit',d);
+  fetch(document.querySelector('iframe').src,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({fn:'visit',ig:/instagram/i.test(u+' '+document.referrer)||/[?&]igsh/.test(q)?1:0})}).catch(function(){L.removeItem('sdVisit')});
+}catch(_){}})();
 /* 예약 화면이 '입금 대기 중인 예약'을 여기에 잠깐 맡겨둠 (카카오페이 다녀와도 이어서 보이게) */
 (function(){var K='sdPending',OK=/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
   addEventListener('message',function(e){if(!OK.test(e.origin))return;var d=e.data||{};
