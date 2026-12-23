@@ -8,13 +8,30 @@
 <meta property="og:description" content="혼자 온 6명, 따로 또는 같이 · 제주 게스트하우스 삶다수">
 <style>
   html,body{margin:0;height:100%;background:#fff}
+  /* 예약 화면이 뜰 때까지 보이는 회색 모양 */
+  #sk{position:fixed;inset:0;z-index:2;pointer-events:none;background:#fff;transition:opacity .2s;overflow:hidden}
+  #sk>div{box-sizing:border-box;max-width:480px;margin:0 auto;padding:34px 22px;animation:p .9s ease-in-out infinite alternate}
+  #sk i{display:block;background:#eaeef3;border-radius:8px}
+  #sk .r{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+  #sk .b{height:58px;border-radius:14px;background:#f4f6f9}
+  @keyframes p{to{opacity:.5}}
   iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
+<div id="sk" role="status" aria-label="예약 페이지를 여는 중이에요"><div aria-hidden="true">
+  <i style="width:150px;height:30px"></i><i style="width:230px;height:15px;margin:14px 0 34px"></i>
+  <i style="width:180px;height:18px;margin-bottom:46px"></i>
+  <i style="width:62px;height:20px;margin-bottom:18px"></i><div class="r"><i class="b"></i><i class="b"></i></div><i class="b" style="height:76px;border-radius:18px"></i>
+  <i style="width:62px;height:20px;margin:52px 0 18px"></i><i class="b" style="height:80px;border-radius:18px"></i>
+</div></div>
 <iframe src="https://script.google.com/macros/s/AKfycbxoqDbug3-yJlAOUvlceb2US4fi7WK2lmpLODFgRztu8GueauPcpwH-jL_iGRNvEi4i/exec"
         title="삶다수 예약" allow="clipboard-write"></iframe>
 <script>
+/* 예약 화면이 준비됐다고 알려오면(아래 'get') 회색 모양을 치움. 소식이 없어도 화면을 막지 않게 시간이 지나면 치움 */
+(function(){var s=document.getElementById('sk');function off(){if(!s)return;var x=s;s=null;x.style.opacity=0;setTimeout(function(){x.remove()},220)}
+  addEventListener('message',function(e){if(/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))requestAnimationFrame(off)});
+  document.querySelector('iframe').addEventListener('load',function(){setTimeout(off,4000)});setTimeout(off,12000)})();
 /* 방문자 수: 브라우저마다 하루 한 번, 숫자만 알림 (이름·연락처 없음). ?me 로 한 번 열면 그 브라우저는 세지 않음 */
 (function(){try{
   var L=localStorage,q=location.search,u=navigator.userAgent;
