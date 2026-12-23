@@ -14,5 +14,17 @@
 <body>
 <iframe src="https://script.google.com/macros/s/AKfycbxoqDbug3-yJlAOUvlceb2US4fi7WK2lmpLODFgRztu8GueauPcpwH-jL_iGRNvEi4i/exec"
         title="삶다수 예약" allow="clipboard-write"></iframe>
+<script>
+/* 예약 화면이 '입금 대기 중인 예약'을 여기에 잠깐 맡겨둠 (카카오페이 다녀와도 이어서 보이게) */
+(function(){var K='sdPending',OK=/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+  addEventListener('message',function(e){if(!OK.test(e.origin))return;var d=e.data||{};
+    try{
+      if(d.sd==='save'&&d.v)localStorage.setItem(K,JSON.stringify(d.v));
+      else if(d.sd==='clear')localStorage.removeItem(K);
+      else if(d.sd==='get'){var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&Date.now()-(+v.at||0)<3*3600e3)e.source.postMessage({sd:'pending',v:v},e.origin);}
+    }catch(_){}
+  });
+})();
+</script>
 </body>
 </html>
